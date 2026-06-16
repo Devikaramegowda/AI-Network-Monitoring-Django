@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome {{ student.user.get_full_name|default:student.user.username }}</h2>
+<ul>{% for exam in exams %}<li>{{ exam.title }} <form method="post" action="{% url 'start_exam' exam.id %}">{% csrf_token %}<button type="submit">Start</button></form></li>{% endfor %}</ul>
+{% endblock %}
